@@ -1,88 +1,84 @@
 # 股票均价成本分析系统
 
-一个基于 Flask 的 Web 应用，用于分析股票的均价成本和累计持仓成本线。
+基于真实K线数据的股票均价成本分析工具，准确计算累计持仓成本线。
+
+## 🌐 快速开始
+
+### 🚀 方式一：在线使用（推荐）
+
+**访问：https://YOUR-APP.vercel.app** （部署后更新此链接）
+
+无需安装，打开浏览器即可使用！
+
+### 💻 方式二：本地运行
+
+```bash
+# 1. 克隆项目
+git clone https://github.com/panchenwei/stock.git
+cd stock
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 运行应用
+python app.py
+
+# 4. 访问 http://localhost:5000
+```
+
+---
 
 ## 💡 为什么GitHub仓库只显示README？
 
-**GitHub是代码托管平台，不是Web服务器。** 要查看实际运行的Web应用，您需要：
+**GitHub是代码托管平台，不是Web服务器。**
 
-1. **本地运行**：按照下方"使用方法"在您的电脑上运行
-2. **在线部署**：将应用部署到云服务器查看实际效果（推荐）
+- ✅ **GitHub** = 存储代码的地方（像图纸）
+- ✅ **部署后的网站** = 实际运行的应用（像真实的房子）
 
-详细部署指南请查看 → [DEPLOYMENT.md](DEPLOYMENT.md)
+要查看实际运行的Web应用，需要部署到服务器。
 
-## 功能特点
+---
 
-- 📊 **K线图表展示**：使用 mplfinance 绘制专业的股票K线图
-- 📈 **累计均价计算**：实时计算和显示累计持仓成本线
-- 💰 **每日均价分析**：基于成交额和成交量计算每日真实均价
-- 📅 **自定义日期范围**：灵活选择分析时间段
-- 📉 **统计数据展示**：提供详细的统计信息和数据表格
-- 🎨 **现代化UI**：响应式设计，支持移动端访问
+## 🎯 核心特性
 
-## 技术栈
+- **精确计算**：基于真实成交量和成交额计算均价（均价 = 成交额 / 成交量 / 100）
+- **累计成本线**：动态展示持仓成本演变过程
+- **可视化图表**：K线图 + 均价线的完整展示
+- **数据详实**：包含每日K线数据和均价明细
+- **免费部署**：支持Vercel Serverless部署，完全免费
 
-- **后端**：Flask + Python
-- **数据处理**：Pandas
-- **图表绘制**：Matplotlib + mplfinance
-- **前端**：HTML5 + CSS3 + JavaScript
-- **数据来源**：东方财富API
+---
 
-## 安装说明
+## 🚀 3分钟部署到Vercel
 
-### 1. 克隆项目
+### 第1步：推送代码到GitHub（如果还没有）
 
 ```bash
-git clone https://github.com/panchenwei/stock.git
-cd stock
+git add .
+git commit -m "Ready for deployment"
+git push
 ```
 
-### 2. 创建虚拟环境（推荐）
+### 第2步：部署到Vercel
 
-```bash
-python -m venv env
-```
+1. 访问 **https://vercel.com**
+2. 用GitHub账号登录
+3. 点击 **"New Project"**
+4. 选择此仓库：`panchenwei/stock`
+5. 点击 **"Deploy"**
+6. 等待1-2分钟
 
-### 3. 激活虚拟环境
+### 第3步：完成！
 
-**Windows:**
-```bash
-.\env\Scripts\Activate.ps1
-```
+- 获得您的网址：`https://your-app.vercel.app`
+- 任何人都可以访问
+- 推送代码自动更新
 
-**macOS/Linux:**
-```bash
-source env/bin/activate
-```
+**详细指南** → [Vercel部署指南.md](Vercel部署指南.md)
 
-### 4. 安装依赖
+---
 
-```bash
-pip install -r requirements.txt
-```
-
-## 使用方法
-
-### 1. 启动服务器
-
-```bash
-python app.py
-```
-
-### 2. 访问应用
-
-在浏览器中打开：
-- http://localhost:5000
-- http://127.0.0.1:5000
-
-### 3. 使用系统
-
-1. 输入股票代码（例如：600519 贵州茅台，000988 华工科技）
-2. 选择开始日期和结束日期
-3. 点击"开始分析"按钮
-4. 查看K线图、统计数据和详细数据表格
-
-## 核心功能说明
+## 📊 功能说明
 
 ### 均价计算方法
 
@@ -92,77 +88,180 @@ python app.py
 ### 统计指标
 
 - 交易日数
-- 平均均价
+- 最新累计均价
+- 期间全部均价
 - 最高/最低均价
 - 总成交量
 - 总成交额
-- 区间均价
-- 最新累计均价
 
-## 项目结构
+### 使用示例
+
+1. 输入股票代码（例如：600519 贵州茅台，000988 华工科技）
+2. 选择开始日期和结束日期
+3. 点击"开始分析"按钮
+4. 查看K线图、统计数据和详细数据表格
+
+---
+
+## 🛠️ 技术栈
+
+### 后端（Serverless函数）
+- Python 3.9+
+- Pandas - 数据处理
+- Matplotlib + mplfinance - 图表绘制
+- Requests - API调用
+
+### 前端
+- HTML5 + CSS3
+- JavaScript (Vanilla)
+- 响应式设计
+
+### 部署
+- Vercel Serverless Functions
+- 自动CI/CD
+
+---
+
+## 📁 项目结构
 
 ```
 stock/
-├── app.py                 # Flask主应用
-├── test.py                # 测试脚本
+├── api/
+│   └── analyze.py          # Serverless后端函数
+├── index.html              # 前端页面
+├── app.py                  # 本地开发服务器（Flask）
 ├── templates/
-│   └── index.html        # 前端页面
-├── requirements.txt       # Python依赖
-├── Procfile               # 部署配置（Render/Heroku）
-├── render.yaml            # Render自动部署配置
-├── vercel.json            # Vercel部署配置
-├── .gitignore            # Git忽略文件
-├── README.md             # 项目说明
-└── DEPLOYMENT.md         # 部署指南
+│   └── index.html          # Flask模板（本地用）
+├── requirements.txt        # Python依赖
+├── vercel.json             # Vercel配置
+├── README.md               # 项目说明
+└── Vercel部署指南.md       # 详细部署教程
 ```
 
-## 🚀 在线部署
+---
 
-### 推荐平台：
+## 🌟 部署选项对比
 
-| 平台 | 难度 | 费用 | 部署时间 |
-|------|------|------|----------|
-| **Render** | ⭐ 简单 | 免费 | 5分钟 |
-| Vercel | ⭐⭐ 中等 | 免费 | 3分钟 |
-| PythonAnywhere | ⭐⭐ 中等 | 免费 | 10分钟 |
+| 平台 | 难度 | 费用 | 部署时间 | 推荐度 |
+|------|------|------|----------|--------|
+| **Vercel** | ⭐ 超简单 | 免费 | 3分钟 | ⭐⭐⭐⭐⭐ |
+| Render | ⭐⭐ 简单 | 免费 | 5分钟 | ⭐⭐⭐⭐ |
+| PythonAnywhere | ⭐⭐⭐ 中等 | 免费 | 10分钟 | ⭐⭐⭐ |
 
-### 快速部署到Render（推荐）：
+**推荐使用Vercel**：
+- ✅ 最简单 - 3步完成
+- ✅ 最快速 - 全球CDN
+- ✅ 自动部署 - 推送代码自动更新
+- ✅ 免费HTTPS - 自动SSL证书
 
-1. 访问 [Render.com](https://render.com) 并用GitHub登录
-2. 点击 "New +" → "Web Service"
-3. 连接此仓库：`panchenwei/stock`
-4. 点击 "Create Web Service"
-5. 等待部署完成（约3-5分钟）
+其他部署选项请查看 → [DEPLOYMENT.md](DEPLOYMENT.md)
 
-详细部署指南请查看 → **[DEPLOYMENT.md](DEPLOYMENT.md)**
+---
 
-## 注意事项
+## 🔄 开发工作流
 
-1. **数据来源**：本项目使用东方财富公开API获取股票数据，仅供学习研究使用
-2. **数据准确性**：请以官方数据为准，本系统计算结果仅供参考
-3. **生产环境**：当前使用Flask开发服务器，如需生产部署已配置 Gunicorn
-4. **网络要求**：需要互联网连接以获取实时股票数据
+### 本地开发
 
-## 开发计划
+```bash
+# 激活虚拟环境
+.\env\Scripts\Activate.ps1  # Windows
+source env/bin/activate      # macOS/Linux
+
+# 运行开发服务器
+python app.py
+
+# 访问 http://localhost:5000
+```
+
+### 部署更新
+
+```bash
+# 修改代码后
+git add .
+git commit -m "Update feature"
+git push
+
+# Vercel自动重新部署！
+```
+
+---
+
+## 📝 注意事项
+
+1. **数据来源**：使用东方财富公开API，仅供学习研究
+2. **数据准确性**：计算结果仅供参考，请以官方数据为准
+3. **网络要求**：需要互联网连接获取实时数据
+4. **免费额度**：Vercel免费版完全够用个人项目
+
+---
+
+## 🐛 问题排查
+
+### 部署失败？
+
+1. 检查 `requirements.txt` 是否正确
+2. 查看Vercel部署日志找具体错误
+3. 参考 [Vercel部署指南.md](Vercel部署指南.md)
+
+### 本地运行失败？
+
+1. 确保Python版本 >= 3.9
+2. 激活虚拟环境
+3. 重新安装依赖：`pip install -r requirements.txt`
+
+### 数据获取失败？
+
+1. 检查网络连接
+2. 确认股票代码正确
+3. 日期范围内有交易数据
+
+---
+
+## 📚 相关文档
+
+- [Vercel部署指南.md](Vercel部署指南.md) - Vercel部署详细教程
+- [DEPLOYMENT.md](DEPLOYMENT.md) - 多平台部署选项
+- [本地运行指南.md](本地运行指南.md) - 本地开发说明
+
+---
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+### 开发计划
 
 - [ ] 添加更多技术指标
 - [ ] 支持多股票对比分析
 - [ ] 导出分析报告（PDF/Excel）
-- [ ] 用户登录和数据保存
+- [ ] 用户收藏功能
 - [ ] 实时行情推送
 
-## 许可证
+---
+
+## 📄 许可证
 
 MIT License
 
-## 贡献
+---
 
-欢迎提交 Issue 和 Pull Request！
+## ⚠️ 免责声明
 
-## 作者
+本系统仅供学习交流使用，不构成任何投资建议。股市有风险，投资需谨慎。
+
+---
+
+## 👨‍💻 作者
 
 开发于 2025年
 
 ---
 
-**免责声明**：本系统仅供学习交流使用，不构成任何投资建议。股市有风险，投资需谨慎。
+## 🎉 立即开始
+
+1. **Fork此仓库**
+2. **部署到Vercel** - https://vercel.com
+3. **3分钟后获得您的在线应用**
+4. **分享给朋友使用**
+
+**Happy Coding! 🚀**
